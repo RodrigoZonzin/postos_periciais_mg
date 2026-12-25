@@ -4,7 +4,7 @@ import pandas as pd
 import geopandas as gpd
 import folium
 
-from streamlit_folium import st_folium
+from streamlit_folium import st_folium_static
 from folium.plugins import Fullscreen, MiniMap
 
 
@@ -142,7 +142,7 @@ MiniMap(
 #    collapsed=False
 #).add_to(m)
 
-st_folium(
+st_folium_static(
     m,
     width=None,
     height=650,
