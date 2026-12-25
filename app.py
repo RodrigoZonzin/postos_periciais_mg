@@ -15,7 +15,6 @@ st.set_page_config(
 )
 
 
-
 @st.cache_data
 def carregar_dados():
 
@@ -35,8 +34,6 @@ def carregar_dados():
 
 
 cidades_df, contorno_MG = carregar_dados()
-
-
 
 st.title("Postos periciais da PCMG")
 
@@ -155,6 +152,7 @@ st_folium(
 
 st.subheader("Dados municipais")
 
+
 tabela_apresentar = cidades_df[
     [
         "Cidade",
@@ -170,6 +168,7 @@ tabela_apresentar.columns = [
     "População",
     "Área (km²)"
 ]
+tabela_apresentar['distância até a Capital'] = [1 for _ in range(65)]
 
 st.dataframe(
     tabela_apresentar,
