@@ -18,7 +18,8 @@ m = folium.Map(
     location=[-19.9227, -43.9451],
     zoom_start=11,
     #tiles='https://tile.openstreetmap.de/{z}/{x}/{y}.png', # Servidor alternativo
-    tiles="CartoDB positron",
+    #tiles="CartoDB positron",
+    tiles="CartoDB Voyager",
     attr='&copy; OpenStreetMap contributors'
 )
 
