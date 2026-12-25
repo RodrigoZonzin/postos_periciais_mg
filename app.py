@@ -14,7 +14,7 @@ from folium.plugins import Fullscreen, MiniMap
 
 st.set_page_config(
     page_title="Postos de Perícia da PCMG",
-    page_icon="📍",
+    page_icon="🚔",
     layout="wide"
 )
 
@@ -44,10 +44,6 @@ def carregar_dados():
 cidades_df, contorno_MG = carregar_dados()
 
 
-# ==========================================
-# 3. SIDEBAR E FILTROS
-# ==========================================
-
 st.sidebar.title("Navegação")
 
 lista_cidades = sorted(
@@ -62,14 +58,10 @@ cidade_selecionada = st.sidebar.selectbox(
 st.sidebar.markdown("---")
 
 st.sidebar.caption(
-    "Projeto de visualização da distribuição "
-    "territorial dos postos de perícia da PCMG."
+    "Distribuição territorial dos postos periciais"
+    "da PCMG."
 )
 
-
-# ==========================================
-# 4. INDICADORES
-# ==========================================
 
 st.title("Postos de Perícia da PCMG")
 
@@ -82,40 +74,31 @@ col1, col2, col3 = st.columns(3)
 
 with col1:
     st.metric(
-        "Municípios analisados",
+        "Quantidade de municípios (exceto o PPI de Extrema)",
         cidades_df["Cidade"].nunique()
     )
 
 with col2:
     st.metric(
-        "Número de peritos",
+        "Total de peritos",
         int(cidades_df["Num. de Peritos"].sum())
     )
 
 with col3:
     st.metric(
-        "População",
+        "População total nas cidades com SRTCs/IC",
         f"{cidades_df['populacao'].sum():,.0f}".replace(",", ".")
     )
 
-
-# ==========================================
-# 5. CONSTRUÇÃO DO MAPA
-# ==========================================
 
 st.subheader("Distribuição geográfica")
 
 m = folium.Map(
     location=[-18.5, -44.0],
     zoom_start=6,
-    tiles="CartoDB positron",
+    tiles='https://tile.openstreetmap.de/{z}/{x}/{y}.png',
     control_scale=True
 )
-
-
-# ------------------------------------------
-# Contorno de Minas Gerais
-# ------------------------------------------
 
 folium.GeoJson(
     contorno_MG,
@@ -127,10 +110,6 @@ folium.GeoJson(
     }
 ).add_to(m)
 
-
-# ------------------------------------------
-# Contorno dos municípios
-# ------------------------------------------
 
 def estilo_municipio(feature):
 
@@ -178,11 +157,6 @@ folium.GeoJson(
 
 ).add_to(m)
 
-
-# ------------------------------------------
-# Enquadramento do mapa
-# ------------------------------------------
-
 if cidade_selecionada == "Todos":
 
     bounds = contorno_MG.total_bounds
@@ -200,10 +174,6 @@ m.fit_bounds([
 ])
 
 
-# ------------------------------------------
-# Plugins e controles
-# ------------------------------------------
-
 Fullscreen().add_to(m)
 
 MiniMap(
@@ -213,11 +183,7 @@ MiniMap(
 folium.LayerControl(
     collapsed=False
 ).add_to(m)
-
-
-# ------------------------------------------
-# Exibição
-# ------------------------------------------
+-
 
 st_folium(
     m,
@@ -225,11 +191,6 @@ st_folium(
     height=650,
     key="mapa_pericia"
 )
-
-
-# ==========================================
-# 6. TABELA DE DADOS
-# ==========================================
 
 st.subheader("Dados municipais")
 
@@ -264,10 +225,6 @@ st.dataframe(
 )
 
 
-# ==========================================
-# 7. SOBRE O PROJETO
-# ==========================================
-
 st.markdown("---")
 
 st.markdown(
@@ -277,6 +234,6 @@ st.markdown(
     Visualização da distribuição territorial dos postos
     de perícia da Polícia Civil de Minas Gerais.
 
-    [GitHub - Rodrigo Zonzin](https://github.com/RodrigoZonzin/postos_periciais_mg)
+    Dados em [GitHub - Rodrigo Zonzin](https://github.com/RodrigoZonzin/postos_periciais_mg)
     """
 )
