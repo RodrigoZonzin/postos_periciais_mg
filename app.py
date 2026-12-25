@@ -181,7 +181,7 @@ st.markdown("---")
 
 st.markdown(
     """
-    Dados disponíveis em
+    Dados em
     [GitHub - Rodrigo Zonzin](https://github.com/RodrigoZonzin/postos_periciais_mg).
     """
 )
