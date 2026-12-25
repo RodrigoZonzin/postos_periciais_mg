@@ -17,7 +17,8 @@ tabela_apresentar['Distância até a capital'] = np.ones(66)
 m = folium.Map(
     location=[-19.9227, -43.9451],
     zoom_start=11,
-    tiles='https://tile.openstreetmap.de/{z}/{x}/{y}.png', # Servidor alternativo
+    #tiles='https://tile.openstreetmap.de/{z}/{x}/{y}.png', # Servidor alternativo
+    tiles="CartoDB positron",
     attr='&copy; OpenStreetMap contributors'
 )
 
