@@ -1,0 +1,2 @@
+Abrindo em uma sessão de navegador existente.
+Shut down this Jupyter server (y/[n])? 
