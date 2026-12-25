@@ -168,7 +168,7 @@ tabela_apresentar.columns = [
     "População",
     "Área (km²)"
 ]
-tabela_apresentar['distância até a Capital'] = [1 for _ in range(65)]
+tabela_apresentar['distância até a Capital'] = [1 for _ in range(66)]
 
 st.dataframe(
     tabela_apresentar,
