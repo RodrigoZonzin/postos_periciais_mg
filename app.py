@@ -145,8 +145,7 @@ MiniMap(
 folium_static(
     m,
     width=None,
-    height=650,
-    #key="mapa_pericia"
+    height=650
 )
 
 
@@ -172,7 +171,7 @@ tabela_apresentar['Distância até a Capital'] = [1 for _ in range(66)]
 
 st.dataframe(
     tabela_apresentar,
-    use_container_width=True,
+    width="stretch",
     hide_index=True
 )
 
