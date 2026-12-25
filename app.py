@@ -59,6 +59,6 @@ folium.GeoJson(
 st.title("Postos de Perícia da PCMG")
 st.header("Mapa com as STRCs no interior e IC")
 st_data = st_folium(m, width=700, height=400)
-st.header("Mapa com as STRCs no interior e IC")
+st.header("Dados em tabela")
 st.write(tabela_apresentar)
 st.markdown("Dados etc em [GitHub - Rodrigo Zonzin](https://github.com/RodrigoZonzin/postos_periciais_mg)")
