@@ -183,7 +183,7 @@ MiniMap(
 folium.LayerControl(
     collapsed=False
 ).add_to(m)
--
+
 
 st_folium(
     m,
