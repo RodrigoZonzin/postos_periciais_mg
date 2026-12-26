@@ -91,7 +91,7 @@ def estilo_municipio(feature):
         "color": "#c03cbe",
         "weight": 0.8,
         "fillColor": "#e5a1e3",
-        "fillOpacity": 0.35
+        "fillOpacity": 0.55
     }
 
 folium.GeoJson(
