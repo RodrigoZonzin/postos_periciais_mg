@@ -39,7 +39,7 @@ st.title("Postos periciais da PCMG")
 
 st.markdown(
     """
-    Distribuição territorial
+    Dados gerais
     """
 )
 
